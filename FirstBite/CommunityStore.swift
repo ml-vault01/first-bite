@@ -68,6 +68,13 @@ final class CommunityStore {
         persist()
     }
 
+    /// Removes every shared recipe, its photos and any countries added for them. Used when signing out.
+    func removeAll() {
+        recipes = []
+        cuisines = []
+        try? FileManager.default.removeItem(at: Self.folder)
+    }
+
     /// Builds a cuisine for a country that isn't in the app yet, placing it on the map when possible.
     static func makeCuisine(country: String, region: Region) async -> Cuisine {
         let trimmed = country.trimmingCharacters(in: .whitespacesAndNewlines)
