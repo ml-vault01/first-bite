@@ -90,7 +90,7 @@ struct SettingsView: View {
         .confirmationDialog("Sign out of First Bite?", isPresented: $confirmSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) { state.signOut() }
         } message: {
-            Text("This clears your saved recipes, cooked dishes and preferences on this iPhone.")
+            Text("This clears your saved recipes, cooked dishes, preferences, profile photo and the recipes and photos you shared on this iPhone.")
         }
     }
 
@@ -103,7 +103,7 @@ struct SettingsView: View {
     """
 
     static let privacyText = """
-    First Bite keeps your saved recipes and preferences only on this iPhone. Nothing is sent to a server.
+    First Bite keeps your saved recipes, preferences, profile photo and the recipes you share only on this iPhone. Nothing is sent to a server.
 
     Signing out deletes them from this device.
     """

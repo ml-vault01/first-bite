@@ -153,6 +153,7 @@ final class AppState {
         }
         let fresh = AppState()
         setAvatar(nil)
+        CommunityStore.shared.removeAll()
         savedIDs = []
         cookedIDs = []
         profileName = fresh.profileName
